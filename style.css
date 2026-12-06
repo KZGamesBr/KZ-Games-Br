@@ -399,3 +399,17 @@ to{
 }
 
 }
+.info-jogo{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin:25px 0;
+}
+
+.info-jogo div{
+background:#1b1f2a;
+padding:15px;
+border-radius:12px;
+font-weight:500;
+border:1px solid rgba(255,255,255,.08);
+}
