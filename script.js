@@ -1,120 +1,239 @@
-// Pesquisa de projetos
-function pesquisar() {
+// ===========================
+// PESQUISA
+// ===========================
 
-    const texto = document
-        .getElementById("pesquisa")
-        .value
-        .toLowerCase();
+function pesquisar(){
 
-    const cards = document.querySelectorAll(".card");
+const pesquisa=document
+.getElementById("pesquisa")
+.value
+.toLowerCase();
 
-    cards.forEach(card => {
+const cards=document
+.querySelectorAll(".card");
 
-        const titulo = card
-            .querySelector("h2")
-            .textContent
-            .toLowerCase();
+cards.forEach(card=>{
 
-        if (titulo.includes(texto)) {
+const texto=card
+.innerText
+.toLowerCase();
 
-            card.style.display = "block";
+if(texto.includes(pesquisa)){
 
-        } else {
+card.style.display="block";
 
-            card.style.display = "none";
+}else{
 
-        }
-
-    });
-
-}
-
-// Filtros
-function filtrar(tipo){
-
-    const cards = document.querySelectorAll(".card");
-
-    cards.forEach(card=>{
-
-        if(tipo=="todos"){
-
-            card.style.display="block";
-            return;
-
-        }
-
-        if(card.classList.contains(tipo)){
-
-            card.style.display="block";
-
-        }else{
-
-            card.style.display="none";
-
-        }
-
-    });
+card.style.display="none";
 
 }
-
-// Botão voltar ao topo
-
-const topo = document.getElementById("topo");
-
-window.addEventListener("scroll",()=>{
-
-    if(window.scrollY>300){
-
-        topo.style.display="block";
-
-    }else{
-
-        topo.style.display="none";
-
-    }
 
 });
 
-// Animação dos cards
+}
 
-const observer = new IntersectionObserver((entries)=>{
+// ===========================
+// FILTROS
+// ===========================
 
-    entries.forEach(entry=>{
+function filtrar(tipo){
 
-        if(entry.isIntersecting){
+const cards=document
+.querySelectorAll(".card");
 
-            entry.target.style.opacity="1";
-            entry.target.style.transform="translateY(0)";
+cards.forEach(card=>{
 
-        }
+if(tipo==="todos"){
 
-    });
+card.style.display="block";
 
+return;
+
+}
+
+if(card.classList.contains(tipo)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+// ===========================
+// LOADING
+// ===========================
+
+window.addEventListener("load",()=>{
+
+const loading=document.getElementById("loading");
+
+setTimeout(()=>{
+
+loading.style.opacity="0";
+
+loading.style.pointerEvents="none";
+
+setTimeout(()=>{
+
+loading.style.display="none";
+
+},500);
+
+},1000);
+
+});
+
+// ===========================
+// BOTÃO TOPO
+// ===========================
+
+const topo=document.getElementById("topo");
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>300){
+
+topo.style.display="flex";
+
+}else{
+
+topo.style.display="none";
+
+}
+
+});
+
+topo.style.display="none";
+
+// ===========================
+// PWA
+// ===========================
+
+let deferredPrompt;
+
+const installBtn=document.getElementById("installBtn");
+const heroInstall=document.getElementById("heroInstall");
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+
+e.preventDefault();
+
+deferredPrompt=e;
+
+if(installBtn) installBtn.style.display="inline-flex";
+
+if(heroInstall) heroInstall.style.display="inline-flex";
+
+});
+
+async function instalarApp(){
+
+if(!deferredPrompt) return;
+
+deferredPrompt.prompt();
+
+await deferredPrompt.userChoice;
+
+deferredPrompt=null;
+
+if(installBtn) installBtn.style.display="none";
+
+if(heroInstall) heroInstall.style.display="none";
+
+}
+
+if(installBtn){
+
+installBtn.addEventListener("click",instalarApp);
+
+}
+
+if(heroInstall){
+
+heroInstall.addEventListener("click",instalarApp);
+
+}
+// ===========================
+// ANIMAÇÃO DOS CARDS
+// ===========================
+
+const observer=new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+},{
+threshold:0.15
 });
 
 document.querySelectorAll(".card").forEach(card=>{
 
-    card.style.opacity="0";
-    card.style.transform="translateY(40px)";
-    card.style.transition=".6s";
+card.style.opacity="0";
 
-    observer.observe(card);
+card.style.transform="translateY(40px)";
+
+card.style.transition="all .6s ease";
+
+observer.observe(card);
 
 });
+
+// ===========================
+// ANO AUTOMÁTICO
+// ===========================
+
+const copyright=document.querySelector(".copyright p");
+
+if(copyright){
+
+copyright.innerHTML=`© ${new Date().getFullYear()} KZ Games Br • Todos os direitos reservados.`;
+
+}
+
+// ===========================
+// MENSAGEM PWA INSTALADO
+// ===========================
+
+window.addEventListener("appinstalled",()=>{
+
+console.log("KZ Games Br instalada com sucesso!");
+
+});
+
+// ===========================
+// SERVICE WORKER
+// ===========================
+
+if("serviceWorker" in navigator){
+
 window.addEventListener("load",()=>{
 
-    setTimeout(()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>{
 
-        const loading=document.getElementById("loading");
+console.log("Service Worker registrado.");
 
-        loading.style.opacity="0";
+})
+.catch((erro)=>{
 
-        setTimeout(()=>{
-
-            loading.style.display="none";
-
-        },800);
-
-    },2000);
+console.error("Erro ao registrar:",erro);
 
 });
+
+});
+
+}

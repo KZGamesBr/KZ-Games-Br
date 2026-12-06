@@ -1,41 +1,179 @@
-<!DOCTYPE html> <html lang="pt-BR"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>KZ Games Br</title> <meta name="description" content="Site oficial da KZ Games Br"> <link rel="stylesheet" href="style.css"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> </head> <body> <header> <nav class="navbar"> <a href="index.html" class="logo-area"> <img src="logo.png" class="logo"> <h1>KZ Games Br</h1> </a> <ul class="menu"> <li><a href="index.html">Início</a></li> <li><a href="#projetos">Projetos</a></li> <li><a href="sobre.html">Sobre</a></li> <li><a href="contato.html">Contato</a></li> </ul> </nav> <section class="hero"> <div class="overlay"></div> <div class="hero-conteudo"> <h2><a href="the-last-survival.html" style="color:white;text-decoration:none;">The Last Survival</a></h2> <p> Explore. Sobreviva. Evolua. Conheça os jogos e projetos da KZ Games Br. </p> <a href="#projetos"> <button class="hero-btn"> Ver Projetos </button> </a> </div> </section> </header> <main> <section class="pesquisa"> <input type="text" id="pesquisa" placeholder="Pesquisar projeto..." onkeyup="pesquisar()"> <div class="filtros"> <button onclick="filtrar('todos')"> Todos </button> <button onclick="filtrar('jogo')"> Jogos </button> <button onclick="filtrar('app')"> Apps </button> </div> </section> <section id="projetos" class="cards"> 
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KZ Games Br</title>
+
+<meta name="description" content="Site oficial da KZ Games Br">
+
+<meta name="theme-color" content="#b30000">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<meta name="apple-mobile-web-app-title" content="KZ Games Br">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" href="icon-192.png">
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<header>
+
+<nav class="navbar">
+
+<a href="index.html" class="logo-area">
+
+<img src="logo.png" class="logo" alt="KZ Games Br">
+
+<h1>KZ Games Br</h1>
+
+</a>
+
+<ul class="menu">
+
+<li><a href="index.html">Início</a></li>
+
+<li><a href="#projetos">Projetos</a></li>
+
+<li><a href="sobre.html">Sobre</a></li>
+
+<li><a href="contato.html">Contato</a></li>
+
+</ul>
+
+<button id="installBtn" class="install-btn" style="display:none;">
+
+📱 Instalar App
+
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="overlay"></div>
+
+<div class="hero-conteudo">
+
+<span class="hero-badge">
+
+✨ Bem-vindo à KZ Games Br
+
+</span>
+
+<h2>
+
+Criando jogos e aplicativos incríveis.
+
+</h2>
+
+<p>
+
+Explore nossos projetos, acompanhe as novidades e instale o aplicativo oficial da KZ Games Br.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projetos">
+
+<button class="hero-btn">
+
+Ver Projetos
+
+</button>
+
+</a>
+
+<button id="heroInstall" class="hero-btn2" style="display:none;">
+
+📱 Instalar App
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</header>
+
+<main>
+<section class="pesquisa">
+
+<input
+type="text"
+id="pesquisa"
+placeholder="🔍 Pesquisar projeto..."
+onkeyup="pesquisar()">
+
+<div class="filtros">
+
+<button onclick="filtrar('todos')">
+Todos
+</button>
+
+<button onclick="filtrar('jogo')">
+🎮 Jogos
+</button>
+
+<button onclick="filtrar('app')">
+📱 Apps
+</button>
+
+</div>
+
+</section>
+
+<section id="projetos" class="cards">
 <div class="card jogo">
 
-<img
-src="the-last-survival.jpg"
-alt="The Last Survival">
+<img src="the-last-survival.jpg" alt="The Last Survival">
 
 <div class="card-info">
 
 <span class="categoria">
-JOGO
+🎮 JOGO
 </span>
 
 <h2>The Last Survival</h2>
 
 <p>
-
-Um jogo de sobrevivência onde você deverá explorar o mapa,
-encontrar recursos e enfrentar diversos desafios.
-
+Um jogo de sobrevivência onde você deverá explorar, coletar recursos e enfrentar diversos desafios.
 </p>
 
 <div class="status">
 
 <span class="status-dev">
-
 🟡 Em desenvolvimento
-
 </span>
 
 </div>
 
-<button
-class="download"
-disabled>
-
-Indisponível
-
+<button class="download" disabled>
+Em breve
 </button>
 
 </div>
@@ -44,30 +182,24 @@ Indisponível
 
 <div class="card jogo">
 
-<img
-src="sertao-jornada-de-luna.png"
-alt="Sertão: Jornada de Luna">
+<img src="sertao-jornada-de-luna.png" alt="Sertão: Jornada de Luna">
 
 <div class="card-info">
 
 <span class="categoria">
-JOGO
+🎮 JOGO
 </span>
 
 <h2>Sertão: Jornada de Luna</h2>
 
 <p>
-
-Acompanhe Luna em uma aventura pelo sertão brasileiro, enfrentando desafios e explorando cenários únicos.
-
+Acompanhe Luna em uma aventura pelo sertão brasileiro repleta de desafios e descobertas.
 </p>
 
 <div class="status">
 
 <span class="status-dev">
-
 🟢 Disponível
-
 </span>
 
 </div>
@@ -75,9 +207,7 @@ Acompanhe Luna em uma aventura pelo sertão brasileiro, enfrentando desafios e e
 <a href="sertao-jornada-de-luna.html">
 
 <button class="download">
-
 Jogar
-
 </button>
 
 </a>
@@ -90,18 +220,15 @@ Jogar
 
 <div class="card-info">
 
-<h2>Mais novidades</h2>
+<h2>🚀 Novos Projetos</h2>
 
 <p>
-
-Novos projetos serão adicionados conforme forem sendo desenvolvidos.
+Estamos trabalhando em novos jogos e aplicativos. Em breve teremos novidades!
 
 </p>
 
 <button disabled>
-
 Em breve
-
 </button>
 
 </div>
@@ -109,38 +236,41 @@ Em breve
 </div>
 
 </section>
-
 <section class="sobre-home">
 
 <h2>Sobre a KZ Games Br</h2>
 
 <p>
 
-A KZ Games Br é um estúdio de 4 amigos focados em criar jogos,
-aplicativos e novas experiências para dispositivos móveis.
+A KZ Games Br é um estúdio independente dedicado ao desenvolvimento de jogos, aplicativos e novas experiências digitais. Nosso objetivo é criar projetos criativos, divertidos e de alta qualidade para jogadores e usuários de todo o mundo.
 
 </p>
 
 </section>
+
+</main>
+
 <footer>
 
 <div class="footer-container">
 
 <div class="footer-logo">
 
-<img src="logo.png" class="logo-footer">
+<img src="logo.png" class="logo-footer" alt="Logo KZ Games Br">
 
 <h2>KZ Games Br</h2>
 
 <p>
-Criando jogos e aplicativos com paixão.
+
+Criando jogos, aplicativos e experiências incríveis.
+
 </p>
 
 </div>
 
 <div class="footer-links">
 
-<h3>Links</h3>
+<h3>Navegação</h3>
 
 <a href="index.html">Início</a>
 
@@ -156,13 +286,9 @@ Criando jogos e aplicativos com paixão.
 
 <h3>Redes Sociais</h3>
 
-<a
-href="https://www.instagram.com/kzgames.br?evlk=ZWJzcmllNXR4d2hn"
-target="_blank">
+<a href="https://www.instagram.com/kzgames.br" target="_blank">
 
-<img
-src="instagram.png"
-class="social-icon">
+<img src="instagram.png" class="social-icon" alt="Instagram">
 
 Instagram
 
@@ -184,23 +310,22 @@ Instagram
 
 </footer>
 
-<button
-id="topo"
-onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button id="topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
 
 ↑
 
 </button>
 
+<div id="loading">
+
+<img src="logo.png" class="loading-logo" alt="Logo">
+
+<h2>KZ Games Br</h2>
+
+</div>
+
 <script src="script.js"></script>
 
 </body>
-<div id="loading">
-
-    <img src="logo.png" class="loading-logo">
-
-    <h2>KZ Games Br</h2>
-
-</div>
 
 </html>
