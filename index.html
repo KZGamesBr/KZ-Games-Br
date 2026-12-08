@@ -1,346 +1,202 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KZ Games Br</title>
+<title>KZ Motion Studio</title>
 
-<meta name="description" content="Site oficial da KZ Games Br">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
 
-<meta name="theme-color" content="#b30000">
+body{
+    background:#111;
+    color:white;
+    overflow:hidden;
+}
 
-<meta name="mobile-web-app-capable" content="yes">
+header{
+    width:100%;
+    height:60px;
+    background:#1a1a1a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#ff2a2a;
+    box-shadow:0 0 10px #000;
+}
 
-<meta name="apple-mobile-web-app-capable" content="yes">
+#container{
+    position:relative;
+    width:100vw;
+    height:calc(100vh - 60px);
+    background:#000;
+}
 
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scaleX(-1);
+}
 
-<meta name="apple-mobile-web-app-title" content="KZ Games Br">
+canvas{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
 
-<link rel="manifest" href="manifest.json">
+#menu{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
 
-<link rel="icon" href="icon-192.png">
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:#ff2a2a;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
 
-<link rel="apple-touch-icon" href="icon-192.png">
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+button:active{
+    transform:scale(.95);
+}
+</style>
 </head>
 
 <body>
+
 <header>
-
-<nav class="navbar">
-
-<a href="index.html" class="logo-area">
-
-<img src="logo.png" class="logo" alt="KZ Games Br">
-
-<h1>KZ Games Br</h1>
-
-</a>
-
-<ul class="menu">
-
-<li><a href="index.html">Início</a></li>
-
-<li><a href="#projetos">Projetos</a></li>
-
-<li><a href="sobre.html">Sobre</a></li>
-
-<li><a href="contato.html">Contato</a></li>
-
-</ul>
-
-<button id="installBtn" class="install-btn" style="display:none;">
-
-📱 Instalar App
-
-</button>
-
-</nav>
-
-<section class="hero">
-
-<div class="overlay"></div>
-
-<div class="hero-conteudo">
-
-<span class="hero-badge">
-
-✨ Bem-vindo à KZ Games Br
-
-</span>
-
-<h2>
-
-Criando jogos e aplicativos incríveis.
-
-</h2>
-
-<p>
-
-Explore nossos projetos, acompanhe as novidades e instale o aplicativo oficial da KZ Games Br.
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="#projetos">
-
-<button class="hero-btn">
-
-Ver Projetos
-
-</button>
-
-</a>
-
-<button id="heroInstall" class="hero-btn2" style="display:none;">
-
-📱 Instalar App
-
-</button>
-
-</div>
-
-</div>
-
-</section>
-
+KZ Motion Studio
 </header>
 
-<main>
-<section class="pesquisa">
+<div id="container">
 
-<input
-type="text"
-id="pesquisa"
-placeholder="🔍 Pesquisar projeto..."
-onkeyup="pesquisar()">
+<video id="camera" autoplay playsinline muted></video>
 
-<div class="filtros">
+<canvas id="canvas"></canvas>
 
-<button onclick="filtrar('todos')">
-Todos
+<div id="menu">
+
+<button id="cameraBtn">
+📷 Câmera
 </button>
 
-<button onclick="filtrar('jogo')">
-🎮 Jogos
+<button id="skeletonBtn">
+🦴 Esqueleto
 </button>
 
-<button onclick="filtrar('app')">
-📱 Apps
+<button id="characterBtn">
+👤 Personagem
 </button>
 
-</div>
+<button id="recordBtn">
+🎥 Gravar
+</button>
 
-</section>
-
-<section id="projetos" class="cards">
-<div class="card jogo">
-
-<img src="the-last-survival.jpg" alt="The Last Survival">
-
-<div class="card-info">
-
-<span class="categoria">
-🎮 JOGO
-</span>
-
-<h2>The Last Survival</h2>
-
-<p>
-Um jogo de sobrevivência onde você deverá explorar, coletar recursos e enfrentar diversos desafios.
-</p>
-
-<div class="status">
-
-<span class="status-dev">
-🔴 Descontinuado
-</span>
-
-</div>
-
-<button class="download" disabled>
-Indisponível
+<button id="exportBtn">
+💾 Exportar
 </button>
 
 </div>
 
 </div>
 
-<div class="card jogo">
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest"></script>
 
-<img src="sertao-jornada-de-luna.png" alt="Sertão: Jornada de Luna">
+<script>
+const video = document.getElementById("camera");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
 
-<div class="card-info">
+let stream = null;
+let skeletonEnabled = true;
 
-<span class="categoria">
-🎮 JOGO
-</span>
+async function iniciarCamera(){
 
-<h2>Sertão: Jornada de Luna</h2>
+    try{
 
-<p>
-Acompanhe Luna em uma aventura pelo sertão brasileiro repleta de desafios e descobertas.
-</p>
+        stream = await navigator.mediaDevices.getUserMedia({
+            video:{
+                facingMode:"user",
+                width:{ideal:1280},
+                height:{ideal:720}
+            },
+            audio:false
+        });
 
-<div class="status">
+        video.srcObject = stream;
 
-<span class="status-dev">
-🟢 Disponível
-</span>
+        await video.play();
 
-</div>
+        ajustarCanvas();
 
-<a href="sertao-jornada-de-luna.html">
+        requestAnimationFrame(loop);
 
-<button class="download">
-Jogar
-</button>
+    }catch(e){
 
-</a>
+        alert("Não foi possível abrir a câmera.");
 
-</div>
+        console.error(e);
 
-</div>
+    }
 
-<div class="card vazio">
+}
 
-<div class="card-info">
+function ajustarCanvas(){
 
-<h2>🚀 Novos Projetos</h2>
+    canvas.width = video.videoWidth || window.innerWidth;
+    canvas.height = video.videoHeight || window.innerHeight;
 
-<p>
-Estamos trabalhando em novos jogos e aplicativos. Em breve teremos novidades!
+}
 
-</p>
+window.addEventListener("resize", ajustarCanvas);
 
-<button disabled>
-Em breve
-</button>
+document.getElementById("cameraBtn").onclick = iniciarCamera;
 
-</div>
+document.getElementById("skeletonBtn").onclick = ()=>{
 
-</div>
+    skeletonEnabled = !skeletonEnabled;
 
-</section>
-<section class="sobre-home">
+};
 
-<h2>Sobre a KZ Games Br</h2>
+function loop(){
 
-<p>
+    ctx.clearRect(0,0,canvas.width,canvas.height);
 
-A KZ Games Br é um estúdio de 4 amigos dedicados ao desenvolvimento de jogos, aplicativos e novas experiências digitais. Nosso objetivo é criar projetos criativos, divertidos e de alta qualidade para jogadores e usuários de todo o mundo.
+    if(skeletonEnabled){
 
-</p>
+        ctx.strokeStyle="#00ff66";
+        ctx.lineWidth=4;
 
-</section>
+        ctx.strokeRect(10,10,canvas.width-20,canvas.height-20);
 
-</main>
+        ctx.fillStyle="red";
 
-<footer>
+        ctx.beginPath();
+        ctx.arc(canvas.width/2,canvas.height/2,10,0,Math.PI*2);
+        ctx.fill();
 
-<div class="footer-container">
+    }
 
-<div class="footer-logo">
+    requestAnimationFrame(loop);
 
-<img src="logo.png" class="logo-footer" alt="Logo KZ Games Br">
-
-<h2>KZ Games Br</h2>
-
-<p>
-
-Criando jogos, aplicativos e experiências incríveis.
-
-</p>
-
-</div>
-
-<div class="footer-links">
-
-<h3>Navegação</h3>
-
-<a href="index.html">Início</a>
-
-<a href="#projetos">Projetos</a>
-
-<a href="sobre.html">Sobre</a>
-
-<a href="contato.html">Contato</a>
-
-</div>
-
-<div class="footer-social">
-
-<h3>Redes Sociais</h3>
-
-<a href="https://www.instagram.com/kzgames.br" target="_blank">
-
-<img src="instagram.png" class="social-icon" alt="Instagram">
-
-Instagram
-
-</a>
-
-</div>
-
-</div>
-
-<div class="copyright">
-
-<p>
-
-© 2026 KZ Games Br • Todos os direitos reservados.
-
-</p>
-
-</div>
-<section class="creditos">
-
-<h2>CRÉDITOS</h2>
-
-<p>
-
-Todos os jogos deste projeto foram feitos no(a)
-<a href="https://zinzin66.github.io/Yop2d-web/pt/" target="_blank">
-Yop2D
-</a>. Obrigado,<a href="https://zinzin66.github.io/Yop2d-web/pt/" target="_blank">
-Yop2D
-</a> , por existir! toda a nossa equipe temos gratidão!
-
-</p>
-
-</section>
-</footer>
-
-<button id="topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-
-↑
-
-</button>
-
-<div id="loading">
-
-<img src="logo.png" class="loading-logo" alt="Logo">
-
-<h2>KZ Games Br</h2>
-
-</div>
-
-<script src="script.js"></script>
-
-</body>
-
-</html>
+}
